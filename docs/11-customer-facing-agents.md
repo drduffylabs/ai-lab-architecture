@@ -61,7 +61,8 @@ The same pattern runs for small businesses, each in its own CRM account:
 |---|---|
 | Restaurant (Chicago) | Reservation-booking voice agent |
 | Home-services business | Voice agent + website agent |
-| Fitness-equipment moving and sales company | Voice agent + website agent |
+
+A voice and website agent for a fitness-equipment business is planned, but not yet live.
 
 ### One template, many tenants
 
