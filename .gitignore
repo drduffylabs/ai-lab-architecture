@@ -1,0 +1,3 @@
+scripts/.denylist
+.env
+*.local.json

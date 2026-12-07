@@ -1,0 +1,13 @@
+flowchart TB
+  U[Employees and systems] --> IDP[Identity provider: SSO, MFA, SCIM]
+  IDP --> AP[Agent platform: registered agents, routing]
+  AP --> MG[Model gateway: approved models, quotas, cost]
+  AP --> CTX[Context: skills library, governed knowledge, memory retention]
+  AP --> GW[MCP gateway + private registry]
+  GW --> POL[Policy engine, content safety, DLP]
+  POL --> SYS[Systems of record: CRM, ERP, ticketing, data platform]
+  AP -. traces .-> OBS[OpenTelemetry → observability + SIEM]
+  GW -. traces .-> OBS
+  OBS --> EV[Evaluations and AI risk reporting]
+  CM[Change management] --> AP
+  CM --> GW

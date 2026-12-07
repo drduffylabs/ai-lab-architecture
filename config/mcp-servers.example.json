@@ -1,0 +1,30 @@
+{
+  "_comment": "Illustrative only. Every secret is a reference. Every server is named for exactly one tenant and tagged with its domain and maximum approval tier.",
+  "mcpServers": {
+    "crm-tenant-a": {
+      "url": "https://mcp.example.com/crm",
+      "headers": {
+        "Authorization": "Bearer ${CRM_TENANT_A_TOKEN}",
+        "X-Tenant": "${CRM_TENANT_A_ID}"
+      },
+      "x-domain": "business-a",
+      "x-max-tier": "B"
+    },
+    "crm-tenant-b": {
+      "url": "https://mcp.example.com/crm",
+      "headers": {
+        "Authorization": "Bearer ${CRM_TENANT_B_TOKEN}",
+        "X-Tenant": "${CRM_TENANT_B_ID}"
+      },
+      "x-domain": "business-b",
+      "x-max-tier": "B"
+    },
+    "docs-readonly": {
+      "command": "npx",
+      "args": ["-y", "<docs-mcp-package>"],
+      "env": { "DOCS_TOKEN": "${DOCS_READONLY_TOKEN}" },
+      "x-domain": "shared",
+      "x-max-tier": "A"
+    }
+  }
+}

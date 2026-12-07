@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph O[Orchestration]
+    FD[Hooli: always-on front door, ChatGPT Dot] --> EX[Execution specialist]
+    FD --> JD[Judgment specialist]
+  end
+  subgraph C[Context layer]
+    TREE[Source-of-truth folder tree]
+    SK[Skills as markdown]
+    MEM[Memory and project docs]
+  end
+  subgraph G[Guardrails]
+    AT[Approval tiers A/B/C]
+    DD[Default-deny domain registry]
+    TB[Tenant binding]
+    SR[Secrets by reference]
+  end
+  subgraph T[Connectors and MCP]
+    MAIL[Mail and calendar]
+    DOCS[Docs and files]
+    CRM[CRM MCP servers, one per tenant]
+    BR[Browser and desktop]
+  end
+  subgraph R[Outcomes]
+    BRIEF[Briefs and reminders]
+    PAGES[Shareable pages]
+    AUTO[CRM automations]
+  end
+  O --> C
+  O --> G --> T --> R

@@ -1,0 +1,7 @@
+flowchart LR
+  V[Visitor or caller] --> H[Voice and chat harness: ElevenLabs Agents]
+  H --> M[Model: OpenAI]
+  H --> K[Context: playbook, pricing page, FAQs, wine knowledge]
+  H --> C[CRM and marketing automation: contacts, booking, follow-up]
+  C --> P[Human handoff: me]
+  H -. transcripts .-> F[Review and agent tests]

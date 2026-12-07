@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph P[Personal lab]
+    P1[Front-door orchestrator] --> P2[Specialist agents]
+    P2 --> P3[Markdown context: skills, AGENTS.md, memory]
+    P2 --> P4[MCP connectors, one per tenant]
+    P4 --> P5[Approval tiers A / B / C]
+    P5 --> P6[Work order in, receipt out]
+  end
+  subgraph E[Enterprise]
+    E1[Agent platform + model gateway] --> E2[Governed agents]
+    E2 --> E3[Skills + governed knowledge + retention]
+    E2 --> E4[MCP gateway + private registry]
+    E4 --> E5[Policy engine + human-in-the-loop + change mgmt]
+    E5 --> E6[OpenTelemetry traces, evals, SIEM audit]
+  end
+  P1 -. same job .-> E1
+  P3 -. same job .-> E3
+  P4 -. same job .-> E4
+  P5 -. same job .-> E5
+  P6 -. same job .-> E6

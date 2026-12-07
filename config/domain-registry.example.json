@@ -1,0 +1,32 @@
+{
+  "_comment": "Illustrative default-deny registry. Anything not listed is denied. Ambiguous requests fail closed.",
+  "version": "1.0",
+  "domains": {
+    "career": {
+      "identities": ["personal-mail"],
+      "connectors": ["mail", "calendar", "docs-readonly"],
+      "excluded_context": ["employer-internal", "business-a", "business-b"],
+      "max_tier_without_human": "B"
+    },
+    "business-a": {
+      "identities": ["business-a-mail"],
+      "connectors": ["crm-tenant-a", "docs-readonly"],
+      "excluded_context": ["employer-internal", "business-b", "career"],
+      "max_tier_without_human": "B"
+    },
+    "business-b": {
+      "identities": ["business-b-mail"],
+      "connectors": ["crm-tenant-b"],
+      "excluded_context": ["employer-internal", "business-a", "career"],
+      "max_tier_without_human": "B"
+    },
+    "teaching": {
+      "identities": ["school-mail"],
+      "connectors": ["docs-readonly"],
+      "excluded_context": ["student-records"],
+      "max_tier_without_human": "A"
+    }
+  },
+  "always_excluded": ["employer-internal", "student-records", "credentials"],
+  "tier_c_human_only": ["credentials", "money-movement", "attestation", "destructive", "live-send-gates"]
+}
